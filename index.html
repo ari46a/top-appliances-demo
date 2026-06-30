@@ -77,7 +77,8 @@
     transform:rotate(-1.5deg)
   }
   .hero-card .tag{display:inline-block;background:var(--brand-light);color:var(--brand-dark);font-weight:700;font-size:12px;padding:4px 10px;border-radius:20px}
-  .hero-card .pemoji{font-size:78px;text-align:center;margin:6px 0}
+  .hero-card .pemoji{text-align:center;margin:6px 0;height:160px;display:grid;place-items:center}
+  .hero-card .pemoji img{max-height:100%;max-width:100%;object-fit:contain}
   .hero-card h3{font-size:17px;margin-bottom:4px}
   .hero-card .row{display:flex;align-items:baseline;gap:8px;margin-top:8px}
   .hero-card .now{font-size:26px;font-weight:800;color:var(--brand)}
@@ -120,7 +121,8 @@
   .card .flag{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;z-index:2}
   .card .fav{position:absolute;top:10px;right:12px;font-size:18px;opacity:.4;cursor:pointer}
   .card .fav:hover{opacity:1}
-  .card .pic{background:var(--bg-soft);height:170px;display:grid;place-items:center;font-size:74px}
+  .card .pic{background:#fff;height:190px;display:grid;place-items:center;font-size:74px;padding:10px}
+  .card .pic img{max-width:100%;max-height:100%;object-fit:contain}
   .card .body{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
   .card .brand{font-size:12px;color:var(--brand);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
   .card .title{font-size:14.5px;font-weight:600;line-height:1.35;min-height:38px}
@@ -180,7 +182,8 @@
 
   /* ---------- Product detail (PDP) ---------- */
   .pdp{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-  .pdp .gallery{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);height:380px;display:grid;place-items:center;font-size:170px;position:relative}
+  .pdp .gallery{background:#fff;border:1px solid var(--line);border-radius:var(--radius);height:420px;display:grid;place-items:center;font-size:170px;position:relative;padding:24px}
+  .pdp .gallery img{max-width:100%;max-height:100%;object-fit:contain}
   .pdp .gallery .flag{position:absolute;top:16px;left:16px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:6px}
   .pdp .brand{color:var(--brand);font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:13px}
   .pdp h1{font-size:28px;letter-spacing:-.5px;margin:6px 0 10px}
@@ -283,9 +286,7 @@
       <a href="#" data-cat="refrigeration">Refrigeration</a>
       <a href="#" data-cat="dishwashers">Dishwashers</a>
       <a href="#" data-cat="cooking">Cooking</a>
-      <a href="#" data-cat="small">Small Appliances</a>
       <a href="#" data-cat="floorcare">Floorcare</a>
-      <a href="#" data-cat="home">Home &amp; Outdoor</a>
       <a href="#" class="hot" data-cat="deals">🔥 Top Deals</a>
     </div>
   </nav>
@@ -308,13 +309,12 @@
       </div>
       <div class="hero-card">
         <span class="tag">Deal of the week</span>
-        <div class="pemoji">🧺</div>
-        <h3>Bosch Series 6 Washing Machine</h3>
-        <div class="stars">★★★★★ <span style="color:#5c6b64">(842)</span></div>
+        <div class="pemoji"><img src="https://cdn.media.amplience.net/s/euronics/SAMRS70F67QCTEU-ms/Brands/Samsung/Samsung-RS70F67QCTEU-91-2cm-60-40-American-Fridge-Freezer---Silver.jpg?locale=en-GB,en-*,*&$grid$&fmt=jpg&fmt.jpeg.interlaced=true&w=420&h=420" alt="Samsung RS70F67QCTEU American Fridge Freezer"></div>
+        <h3>Samsung RS70 American Fridge Freezer</h3>
         <div class="row">
-          <span class="now">£549</span>
-          <span class="was">£699</span>
-          <span class="save">Save £150</span>
+          <span class="now">£1,299</span>
+          <span class="was">£1,799</span>
+          <span class="save">Save £500</span>
         </div>
       </div>
     </div>
@@ -341,14 +341,12 @@
         <a class="more" href="#" data-cat="deals">View all products →</a>
       </div>
       <div class="cat-grid">
-        <div class="cat" data-cat="tv"><span class="e">📺</span><b>TV &amp; Entertainment</b><span>OLED, QLED, soundbars &amp; more</span></div>
-        <div class="cat" data-cat="laundry"><span class="e">🧺</span><b>Laundry</b><span>Washers, dryers &amp; washer-dryers</span></div>
-        <div class="cat" data-cat="refrigeration"><span class="e">❄️</span><b>Refrigeration</b><span>Fridge freezers, American-style</span></div>
-        <div class="cat" data-cat="dishwashers"><span class="e">🍽️</span><b>Dishwashers</b><span>Freestanding &amp; integrated</span></div>
-        <div class="cat" data-cat="cooking"><span class="e">🔥</span><b>Cooking</b><span>Ovens, hobs, range cookers</span></div>
-        <div class="cat" data-cat="small"><span class="e">☕</span><b>Small Appliances</b><span>Coffee, kettles, toasters</span></div>
-        <div class="cat" data-cat="floorcare"><span class="e">🧹</span><b>Floorcare</b><span>Cordless, robot &amp; upright vacs</span></div>
-        <div class="cat" data-cat="home"><span class="e">🌿</span><b>Home &amp; Outdoor</b><span>Air treatment &amp; garden</span></div>
+        <div class="cat" data-cat="tv"><span class="e">📺</span><b>TV &amp; Entertainment</b><span>510 products · OLED, QLED &amp; 4K</span></div>
+        <div class="cat" data-cat="laundry"><span class="e">🧺</span><b>Laundry</b><span>224 products · washers &amp; dryers</span></div>
+        <div class="cat" data-cat="refrigeration"><span class="e">❄️</span><b>Refrigeration</b><span>234 products · fridge freezers</span></div>
+        <div class="cat" data-cat="dishwashers"><span class="e">🍽️</span><b>Dishwashers</b><span>151 products · built-in &amp; freestanding</span></div>
+        <div class="cat" data-cat="cooking"><span class="e">🔥</span><b>Cooking</b><span>170 products · built-in ovens</span></div>
+        <div class="cat" data-cat="floorcare"><span class="e">🧹</span><b>Floorcare</b><span>193 products · cordless &amp; robot vacs</span></div>
       </div>
     </div>
   </section>
@@ -413,7 +411,7 @@
               <option value="featured">Featured</option>
               <option value="low">Price: low to high</option>
               <option value="high">Price: high to low</option>
-              <option value="rating">Top rated</option>
+              <option value="saving">Biggest saving</option>
             </select>
           </label>
         </div>
@@ -463,113 +461,171 @@
   </footer>
 
   <div id="toast"></div>
-  <div class="demo-ribbon">🔧 <b>DEMO</b> — branding &amp; data are placeholders</div>
+  <div class="demo-ribbon">🔧 <b>DEMO</b> — real Euronics products · price snapshot</div>
 
 <script>
   /* ---------- Category metadata ---------- */
   const CATS = {
-    tv:           {name:"TV & Entertainment", emoji:"📺", blurb:"OLED, QLED, soundbars & home cinema"},
-    laundry:      {name:"Laundry",            emoji:"🧺", blurb:"Washing machines, dryers & washer-dryers"},
-    refrigeration:{name:"Refrigeration",      emoji:"❄️", blurb:"Fridge freezers, American-style & wine"},
-    dishwashers:  {name:"Dishwashers",        emoji:"🍽️", blurb:"Freestanding & fully integrated"},
-    cooking:      {name:"Cooking",            emoji:"🔥", blurb:"Ovens, hobs & range cookers"},
-    small:        {name:"Small Appliances",   emoji:"☕", blurb:"Coffee, kettles, toasters & more"},
-    floorcare:    {name:"Floorcare",          emoji:"🧹", blurb:"Cordless, robot & upright vacuums"},
-    home:         {name:"Home & Outdoor",     emoji:"🌿", blurb:"Air treatment & garden"},
+    tv:           {name:"TV & Entertainment", emoji:"📺", blurb:"OLED, QLED & 4K Smart TVs",        total:510},
+    laundry:      {name:"Laundry",            emoji:"🧺", blurb:"Washing machines & dryers",         total:224},
+    refrigeration:{name:"Refrigeration",      emoji:"❄️", blurb:"Fridge freezers & American-style",  total:234},
+    dishwashers:  {name:"Dishwashers",        emoji:"🍽️", blurb:"Freestanding & integrated",         total:151},
+    cooking:      {name:"Cooking",            emoji:"🔥", blurb:"Built-in ovens & cookers",           total:170},
+    floorcare:    {name:"Floorcare",          emoji:"🧹", blurb:"Cordless, robot & upright vacuums",  total:193},
   };
 
-  /* ---------- Catalogue (representative demo data) ---------- */
+  /* ---------- Real Euronics catalogue data (sampled from live category pages) ---------- */
   let _id = 0;
-  const P = (cat,emoji,brand,title,now,was,rating,reviews,flag,desc,specs)=>(
-    {id:++_id,cat,emoji,brand,title,now,was,rating,reviews,flag,desc,specs});
+  // Build a Euronics Amplience image URL from its path, at a given square size.
+  const IMG = (p,s=300) => `https://cdn.media.amplience.net/s/euronics/${p}.jpg?locale=en-GB,en-*,*&$grid$&fmt=jpg&fmt.jpeg.interlaced=true&w=${s}&h=${s}`;
+  const money = n => n.toLocaleString('en-GB',{minimumFractionDigits:(n%1?2:0),maximumFractionDigits:2});
+  const R = (cat,brand,title,now,was,img)=>({id:++_id,cat,brand,title,now,was:was||null,img});
 
   const catalog = [
-    // Laundry
-    P("laundry","🧺","Bosch","Series 6 9kg 1400rpm Washing Machine",549,699,5,842,"Best seller","A quiet, efficient 9kg washer with EcoSilence Drive and an anti-stain programme that tackles 4 common stains automatically.",{Capacity:"9 kg",Spin:"1400 rpm",Energy:"A",Noise:"71 dB"}),
-    P("laundry","🌀","Miele","TWB140 7kg Heat-Pump Tumble Dryer",799,949,5,412,"Premium","Gentle heat-pump drying with the FragranceDos option and Miele's honeycomb drum for kinder fabric care.",{Capacity:"7 kg",Type:"Heat pump",Energy:"A++",Programmes:"12"}),
-    P("laundry","🧦","Samsung","Series 5 8kg Washer-Dryer",629,749,4,318,"","Wash and dry in one with EcoBubble technology and Smart Check self-diagnosis via the app.",{Wash:"8 kg",Dry:"5 kg",Spin:"1400 rpm",Energy:"D"}),
-    P("laundry","🧺","Hotpoint","ActiveCare 10kg Washing Machine",429,529,4,604,"Save £100","Big 10kg drum with Anti-Stain technology and a 1400rpm spin — ideal for busy family homes.",{Capacity:"10 kg",Spin:"1400 rpm",Energy:"B",Noise:"76 dB"}),
+    // ===== Laundry — Washing Machines =====
+    R("laundry","Schonhaus","WMSF011014AW 10kg 1400 Spin Washing Machine - White",479.99,null,"SCHWMSF011014AW-ms/Catalogue/Laundry/Washing-Machines/Freestanding-Washing-Machines/Front-Loading-Washing-Machines/Schonhaus-WMSF011014AW-10kg-1400-Spin-Washing-Machine---White"),
+    R("laundry","LG","F4Y511WBLN1 11kg 1400 Spin Washing Machine - White",419.99,null,"LGEF4Y511WBLN1-ms/Brands/LG/LG-F4Y511WBLN1-11kg-1400-Spin-Washing-Machine---White"),
+    R("laundry","LG","F4X1009NWK 9kg 1400 Spin Washing Machine - White",349.00,499.00,"LGEF4X1009NWK-ms/Brands/LG/LG-F4X1009NWK-9kg-1400-Spin-Washing-Machine---White"),
+    R("laundry","Schonhaus","WMSF01814AW 8kg 1400 Spin Washing Machine - White",429.99,null,"SCHWMSF01814AW-ms/Catalogue/Laundry/Washing-Machines/Freestanding-Washing-Machines/Front-Loading-Washing-Machines/Schonhaus-WMSF01814AW-8kg-1400-Spin-Washing-Machine---White"),
+    R("laundry","Samsung","Series 5 AI Energy WW90CGC04DAEEU 9kg 1400 Spin Smart Washing Machine - White",449.99,null,"SAMWW90CGC04DAEEU-ms/Brands/Samsung/Samsung-Series-5-AI-Energy-WW90CGC04DAEEU-9kg-1400-Spin-Smart-Washing-Machine---White"),
+    R("laundry","Samsung","WW10FG5U34AEEU 10kg 1400 Spin Washing Machine - White",499.99,null,"SAMWW10FG5U34AEEU-ms/Catalogue/Laundry/Washing-Machines/Freestanding-Washing-Machines/Front-Loading-Washing-Machines/Samsung-WW10FG5U34AEEU-10kg-1400-spin-Washing-Machine---White"),
+    R("laundry","LG","F4Y510WBLN1 10kg 1400 Spin Washing Machine - White",549.00,null,"LGEF4Y510WBLN1-ms/Brands/LG/LG-F4Y510WBLN1-10kg-1400-Spin-Washing-Machine---White"),
+    R("laundry","LG","F4X5011TWB 11kg 1400 Spin Washing Machine - White",449.00,null,"LGEF4X5011TWB-ms/Brands/LG/LG-F4X5011TWB-11kg-1400-Spin-Washing-Machine---White"),
+    R("laundry","LG","F2X50S9TWB 9kg 1200 Spin Washing Machine - White",499.00,null,"LGEF2X50S9TWB-ms/Brands/LG/LG-F2X50S9TWB-9kg-1200-Spin-Washing-Machine---White"),
+    R("laundry","Blomberg","LWI284421 8kg 1400 Spin Integrated Washing Machine",499.99,null,"BBGLWI284421-ms/Brands/Blomberg/Blomberg-LWI284421-8kg-1400-Spin-Integrated-Washing-Machine"),
+    R("laundry","Blomberg","LWA29461W 9kg 1400 Spin SpinSave Washing Machine - White",399.99,null,"BBGLWA29461W-ms/Catalogue/Laundry/Washing-Machines/Freestanding-Washing-Machines/Front-Loading-Washing-Machines/Blomberg-LWA29461W-9kg-1400-Spin-SpinSave-Washing-Machine---White"),
+    R("laundry","Blomberg","LWA18461W 8kg 1400 SpinSave Washing Machine - White",379.99,null,"BBGLWA18461W-ms/Catalogue/Laundry/Washing-Machines/Freestanding-Washing-Machines/Front-Loading-Washing-Machines/Blomberg-LWA18461W-8kg-1400-SpinSave-Washing-Machine---White"),
 
-    // Refrigeration
-    P("refrigeration","❄️","Samsung","RS68 American Fridge Freezer, Inox",899,1099,4,531,"Save £200","SpaceMax American-style fridge freezer with twin cooling, a water & ice dispenser and frost-free convenience.",{Style:"American",Capacity:"609 L",Frost:"Frost free",Energy:"E"}),
-    P("refrigeration","🧊","Liebherr","CNef Frost-Free Fridge Freezer",749,879,5,221,"Expert pick","Precise DuoCooling, NoFrost and a generous 60/40 split with SuperFrost for fast freezing.",{Style:"60/40",Capacity:"371 L",Frost:"No frost",Energy:"C"}),
-    P("refrigeration","🍾","Smeg","FAB28 Retro Fridge, Cream",1099,1199,5,389,"Iconic","The unmistakable 50s-style FAB28 — a design icon with an A+ rated, 270L capacity.",{Style:"Retro",Capacity:"270 L",Finish:"Cream",Energy:"D"}),
-    P("refrigeration","❄️","Beko","Frost-Free Tall Larder Fridge",379,449,4,277,"","Tall larder fridge with frost-free cooling and a daylight-bright LED interior.",{Style:"Larder",Capacity:"365 L",Frost:"Frost free",Energy:"E"}),
+    // ===== Refrigeration — Fridge Freezers =====
+    R("refrigeration","Hisense","RB327N4BCE 50/50 Total No Frost Fridge Freezer - Stainless Steel",369.00,399.00,"HISRB327N4BCE-ms/Brands/Hisense/Hisense-RB327N4BCE-50-50-Total-No-Frost-Fridge-Freezer---Stainless-Steel"),
+    R("refrigeration","Samsung","BRB70F26DES0EU SpaceMax 54cm 70/30 Integrated Frost Free Fridge Freezer - White",629.00,null,"SAMBRB70F26DES0EU-ms/Brands/Samsung/Samsung-BRB70F26DES0EU-SpaceMax-54cm-70-30-Integrated-Frost-Free-Fridge-Freezer---White"),
+    R("refrigeration","Hisense","RB327N4BWE 55cm 50/50 Frost Free Fridge Freezer - White",399.00,null,"HISRB327N4BWE-ms/Catalogue/Refrigeration/Fridge-Freezers/Freestanding-Fridge-Freezers/Hisense-RB327N4BWE-55cm-50-50-Frost-Free-Fridge-Freezer---White"),
+    R("refrigeration","Blomberg","KNE4564EVI VitaminCare+ 54cm 50/50 Integrated Frost Free Fridge Freezer",599.99,null,"BBGKNE4564EVI-ms/Catalogue/Refrigeration/Fridge-Freezers/Integrated-Fridge-Freezers/Blomberg-KNE4564EVI-VitaminCare%2B-54cm-50-50-Integrated-Frost-Free-Fridge-Freezer"),
+    R("refrigeration","Blomberg","KNE4554EVI VitaminCare+ 54cm 70/30 Integrated Frost Free Fridge Freezer",599.99,null,"BBGKNE4554EVI-ms/Catalogue/Refrigeration/Fridge-Freezers/Integrated-Fridge-Freezers/Blomberg-KNE4554EVI-VitaminCare%2B-54cm-70-30-Integrated-Frost-Free-Fridge-Freezer"),
+    R("refrigeration","Blomberg","VitaminCare+ KND24692V 59.7cm 50/50 Total No Frost Combi Fridge Freezer - White",499.99,null,"BBGKND24692V-ms/Brands/Blomberg/Blomberg-VitaminCare%2B-KND24692V-59-7cm-50-50-Total-No-Frost-Combi-Fridge-Freezer---White"),
+    R("refrigeration","Sensis","RFCMF0154ES 54cm Total No Frost Fridge Freezer - Silver",299.99,329.99,"SESRFCMF0154ES-ms/Brands/Sensis/Sensis-RFCMF0154ES-54cm-Total-No-Frost-Fridge-Freezer---Silver"),
+    R("refrigeration","Samsung","RS70F67QCTEU 91.2cm 60/40 American Fridge Freezer - Silver",1299.00,1799.00,"SAMRS70F67QCTEU-ms/Brands/Samsung/Samsung-RS70F67QCTEU-91-2cm-60-40-American-Fridge-Freezer---Silver"),
+    R("refrigeration","Samsung","RL38C776ASR 59.5cm 70/30 Frost Free Fridge Freezer - Silver",999.00,1549.99,"SAMRL38C776ASREU-ms/Brands/Samsung/Samsung-RL38C776ASR-EU-59-5cm-70-30-Frost-Free-Fridge-Freezer---Silver"),
+    R("refrigeration","Samsung","RB50DG632ES9EU 75.9cm 60/40 Frost Free Fridge Freezer - Silver",899.00,1099.99,"SAMRB50DG632ES9EU-ms/Brands/Samsung/Samsung-RB50DG632ES9EU-75-9cm-60-40-Frost-Free-Fridge-Freezer---Silver"),
+    R("refrigeration","Samsung","RB38C636DB1 59.5cm 70/30 Frost Free Fridge Freezer - Black",949.00,1049.00,"SAMRB38C636DB1EU-ms/Brands/Samsung/Samsung-RB38C636DB1-59-5cm-70-30-Frost-Free-Fridge-Freezer---Black"),
+    R("refrigeration","Samsung","RB34C632ESA 59.5cm 65/35 Split Fridge Freezer - Silver",529.99,769.99,"SAMRB34C632ESAEU-ms/Brands/Samsung/Samsung-RB34C632ESA-EU-59-5cm-65-35-Split-Fridge-Freezer---Silver"),
 
-    // TV & Entertainment
-    P("tv","📺","LG","OLED55 C4 4K Smart TV",1099,1399,5,1204,"Top rated","Self-lit OLED pixels for perfect blacks, the α9 AI processor and a 120Hz panel built for gaming.",{Screen:"55\"",Panel:"OLED",Refresh:"120 Hz",HDR:"Dolby Vision"}),
-    P("tv","📺","Samsung","65\" Neo QLED 4K Smart TV",1299,1599,5,876,"Save £300","Quantum Mini-LED backlight for searing brightness and contrast, with Gaming Hub and 144Hz.",{Screen:"65\"",Panel:"Neo QLED",Refresh:"144 Hz",HDR:"HDR10+"}),
-    P("tv","🔊","Sony","HT-A5000 Dolby Atmos Soundbar",699,799,4,432,"","5.1.2ch soundbar with Vertical Surround Engine and 360 Spatial Sound Mapping.",{Channels:"5.1.2",Power:"450 W",Atmos:"Yes",Sub:"Built-in"}),
-    P("tv","🎮","Sony","Full-Array 50\" 4K Google TV",549,649,4,610,"","Bright full-array LED panel with Google TV, perfect for everyday viewing and streaming.",{Screen:"50\"",Panel:"LED",Refresh:"60 Hz",OS:"Google TV"}),
+    // ===== Dishwashers =====
+    R("dishwashers","Schonhaus","DWSI0115FSB Built In Dishwasher - 15 Place Settings",499.99,null,"SCHDWSI0115FSB-ms/Brands/Schonhaus/Schonhaus-DWSI0115FSB-Built-In-Dishwasher---15-Place-Settings"),
+    R("dishwashers","Sensis","DWI0113FSDW Integrated Dishwasher - 13 Place Settings",299.99,319.99,"SESDWI0113FSDW-ms/Brands/Sensis/Sensis-DWI0113FSDW-Integrated-Dishwasher---13-Place-Settings"),
+    R("dishwashers","Sensis","DWF0114FSDW Dishwasher - White",319.99,349.99,"SESDWF0114FSDW-ms/Catalogue/Dishwashers/Full-Size-Dishwashers/Freestanding-Dishwashers/Sensis-DWF0114FSDW-Dishwasher---White"),
+    R("dishwashers","Sensis","DWF0110SLEW Slimline Dishwasher - White - 10 Place Settings",299.99,329.99,"SESDWF0110SLEW-ms/Catalogue/Dishwashers/Slimline-Dishwashers/Freestanding-Slimline-Dishwashers/Sensis-DWF0110SLEW-Slimline-Dishwasher---White---10-Place-Settings"),
+    R("dishwashers","LG","TrueSteam QuadWash DF273FVS WiFi Full Size Dishwasher - Silver - 14 Place",599.99,799.00,"LGEDF273FVS-ms/Catalogue/Dishwashers/Full-Size-Dishwashers/Freestanding-Dishwashers/LG-TrueSteam-QuadWash-DF273FVS-WiFi-Connected-Full-Size-Dishwasher---Silver---14-Place-Settings"),
+    R("dishwashers","LG","QuadWash DB273TX WiFi Connected Dishwasher - 14 Place Settings",599.99,799.00,"LGEDB273TX-ms/Brands/LG/LG-QuadWash-DB273TX-WiFi-Connected-Dishwasher---14-Place-Settings"),
+    R("dishwashers","Hotpoint","H7FHS41UK Dishwasher - White - 15 Place Settings",359.00,429.99,"HOTH7FHS41UK-ms/Brands/Hotpoint/Hotpoint-H7FHS41UK-Dishwasher---White---15-Place-Settings"),
+    R("dishwashers","Hotpoint","H2FHL626UK Dishwasher - White - 14 Place Settings",259.99,279.99,"HOTH2FHL626UK-ms/Brands/Hotpoint/Hotpoint-H2FHL626UK-Dishwasher---White---14-Place-Settings"),
+    R("dishwashers","Haier","XS 4A4M4BB-80 Built In Dishwasher - 14 Place Settings",649.99,799.99,"HAIXS4A4M4BB80-ms/Catalogue/Dishwashers/Full-Size-Dishwashers/Integrated-Dishwashers/Haier-XS-4A4M4BB-80-Built-In-Dishwasher---14-Place-Settings"),
+    R("dishwashers","ASKO","DFI545N.UK Integrated Dishwasher - 14 Place Settings",899.00,999.00,"ASKDFI545NUK-ms/Brands/ASKO/ASKO-DFI545N-UK-Integated-Dishwasher---14-Place-Settings"),
+    R("dishwashers","Zenith","ZDWI601 Integrated Dishwasher - 13 Place Settings",269.99,null,"ZENZDWI601-ms/Brands/Zenith/Zenith-ZDWI601-Integrated-Dishwasher---13-Place-Settings"),
+    R("dishwashers","Zenith","ZDWI600 Integrated Full Size Dishwasher - 13 Place Settings",299.00,null,"ZENZDWI600-ms/Catalogue/Dishwashers/Full-Size-Dishwashers/Integrated-Dishwashers/Zenith-ZDWI600-Integrated-Full-Size-Dishwasher---13-Place-Settings"),
+    R("dishwashers","Zenith","ZDW601 Dishwasher - White - 13 Place Settings",269.99,null,"ZENZDW601W-ms/Catalogue/Dishwashers/Full-Size-Dishwashers/Freestanding-Dishwashers/Zenith-ZDW601-Dishwasher---White---13-Place-Settings"),
+    R("dishwashers","White Knight","FS45DW52W 45cm Slimline Dishwasher - White - 10 Place",249.00,null,"WKNFS45DW52W-ms/Brands/White-Knight/White-Knight-FS45DW52W-45cm-Slimline-Dishwasher---White---10-Place-Settings"),
 
-    // Dishwashers
-    P("dishwashers","🍽️","Bosch","Series 4 Integrated Dishwasher, 13pl",469,559,4,388,"","Fully integrated 13-place dishwasher with the time-saving Half Load and Extra Dry options.",{Settings:"13",Type:"Integrated",Noise:"46 dB",Energy:"D"}),
-    P("dishwashers","🍷","Miele","G5000 Freestanding Dishwasher",699,799,5,254,"Premium","AutoOpen drying, a cutlery tray and Miele build quality rated for 20 years of use.",{Settings:"14",Type:"Freestanding",Noise:"44 dB",Energy:"C"}),
-    P("dishwashers","🍽️","Beko","Slimline 10-Place Dishwasher",329,399,4,176,"Save £70","Space-saving 45cm slimline dishwasher — ideal for smaller kitchens and flats.",{Settings:"10",Type:"Slimline",Noise:"49 dB",Energy:"E"}),
+    // ===== TV & Entertainment =====
+    R("tv","Samsung","QE65Q7F2AUXXU 65\" 4K QLED AI Smart TV",549.00,599.00,"SAMQE65Q7F2AUXXU-ms/Brands/Samsung/Samsung-QE65Q7F2AUXXU-65%22-4K-QLED-AI-Smart-TV"),
+    R("tv","Samsung","UE55U8020FKXXU 55\" 4K Crystal UHD Smart TV",349.00,null,"SAMUE55U8020FKXXU-ms/Brands/Samsung/Samsung-UE55U8020FKXXU-55%22-4K-Crystal-UHD-Smart-TV"),
+    R("tv","Samsung","QE55S90FAEXXU 55\" 4K OLED Smart AI TV",1399.00,null,"SAMQE55S90FAEXXU-ms/Catalogue/TV-%26-Entertainment/TVs/55-to-64-inch-Televisions/55-to-64-inch-OLED-Televisions/55-to-64-inch-OLED-4K-UHD-Televisions/Samsung-QE55S90FAEXXU-55%22-4K-OLED-Smart-AI-TV"),
+    R("tv","Samsung","QE55Q7F2AUXXU 55\" 4K QLED AI Smart TV",379.00,null,"SAMQE55Q7F2AUXXU-ms/Catalogue/TV-%26-Entertainment/TVs/55-to-64-inch-Televisions/55-to-64-inch-QLED-Televisions/55-to-64-inch-QLED-4K-UHD-Televisions/Samsung-QE55Q7F2AUXXU-55%22-4K-QLED-AI-Smart-TV"),
+    R("tv","Sony","BRAVIA K55S38B 55\" 4K HDR Google TV",565.00,649.00,"SONK55S38BUKA-ms/Brands/Sony/Sony-BRAVIA-K55S38B-UKA-55%22-4K-HDR-Google-TV-"),
+    R("tv","Samsung","UE65U8020FKXXU 65\" 4K Crystal UHD Smart TV",445.00,null,"SAMUE65U8020FKXXU-ms/Brands/Samsung/Samsung-UE65U8020FKXXU-65%22-4K-Crystal-UHD-Smart-TV"),
+    R("tv","Samsung","QE65S90FATXXU 65\" 4K OLED Smart AI TV",1599.00,null,"SAMQE65S90FATXXU-ms/Catalogue/TV-%26-Entertainment/TVs/65-to-74-inch-Televisions/65-to-74-inch-OLED-Televisions/65-to-74-inch-OLED-4K-UHD-Televisions/Samsung-QE65S90FATXXU-65%22-4K-OLED-Smart-AI-TV"),
+    R("tv","LG","OLED55C56LB 55\" 4K OLED Smart TV",999.00,1199.00,"LGEOLED55C56LBAEK-ms/Brands/LG/LG-OLED55C56LB-AEK-55%22-4K-OLED-Smart-TV"),
+    R("tv","LG","OLED55B6ELC 55\" 4K OLED AI Smart TV",899.00,1099.00,"LGEOLED55B6ELCAEK-ms/Brands/LG/LG-OLED55B6ELC-AEK-55%22-4K-OLED-AI-Smart-TV"),
+    R("tv","Sony","K65S38B 65\" 4K BRAVIA 3 LED HDR Google TV",759.00,799.00,"SONK65S38BUKA-ms/Brands/Sony/Sony-K65S38B-UKA-65%22-4K-BRAVIA-3-LED-HDR-Google-TV"),
+    R("tv","LG","OLED65G64LW 65\" 4K OLED evo AI Smart TV",2699.00,3099.00,"LGEOLED65G64LWAEK-ms/Catalogue/TV-%26-Entertainment/TVs/65-to-74-inch-Televisions/65-to-74-inch-OLED-Televisions/65-to-74-inch-OLED-4K-UHD-Televisions/LG-OLED65G64LW-AEK-65%22-4K-OLED-evo-AI-Wall-mount-version-Smart-TV"),
+    R("tv","LG","OLED65C56LB 65\" 4K OLED Smart TV",1499.00,1599.00,"LGEOLED65C56LBAEK-ms/Catalogue/TV-%26-Entertainment/TVs/65-to-74-inch-Televisions/65-to-74-inch-OLED-Televisions/65-to-74-inch-OLED-4K-UHD-Televisions/LG-OLED65C56LB-AEK-65%22-4K-Smart-TV"),
+    R("tv","LG","OLED65B6ELC 65\" 4K OLED AI Smart TV",1199.00,1599.00,"LGEOLED65B6ELCAEK-ms/Catalogue/TV-%26-Entertainment/TVs/65-to-74-inch-Televisions/65-to-74-inch-OLED-Televisions/65-to-74-inch-OLED-4K-UHD-Televisions/LG-OLED65B6ELC-AEK-65%22-4K-OLED-AI-Smart-TV"),
+    R("tv","TCL","55P7L-UK 55\" 4K HDR QLED Google TV",479.00,499.00,"TCL55P7LUK-ms/Catalogue/TV-%26-Entertainment/TVs/55-to-64-inch-Televisions/55-to-64-inch-QLED-Televisions/55-to-64-inch-QLED-4K-UHD-Televisions/TCL-55P7L-UK-55%22-4K-HDR-QLED-Direct-LED-Google-TV---Black"),
+    R("tv","Samsung","QE55QN700BTXXU 55\" 8K HDR QLED Smart TV",1949.99,null,"SAMQE55QN700BTXXU-ms/Catalogue/TV-%26-Entertainment/TVs/55-to-64-inch-Televisions/55-to-64-inch-QLED-Televisions/55-to-64-inch-QLED-8K-Televisions/Samsung-QE55QN700BTXXU-55%22-8K-HDR-QLED-Smart-TV-with-Voice-Assistants"),
 
-    // Cooking
-    P("cooking","🔥","NEFF","N70 Slide&Hide Built-in Single Oven",729,849,5,276,"Expert pick","The famous Slide&Hide disappearing door, CircoTherm fan cooking and pyrolytic self-clean.",{Type:"Single",Capacity:"71 L",Clean:"Pyrolytic",Energy:"A"}),
-    P("cooking","🍳","Smeg","Victoria 90cm Dual-Fuel Range Cooker",1799,1999,5,142,"Statement","A 90cm range with twin cavities, a gas hob and that timeless Victoria styling.",{Width:"90 cm",Fuel:"Dual fuel",Ovens:"2",Hob:"5 burner"}),
-    P("cooking","♨️","Bosch","Series 6 Induction Hob, 60cm",399,479,4,358,"","Four-zone induction with PowerBoost, a 17-stage touch control and child lock.",{Width:"60 cm",Zones:"4",Type:"Induction",Boost:"Yes"}),
-    P("cooking","🔥","AEG","SteamBake Built-in Double Oven",849,999,4,198,"Save £150","Add steam at the touch of a button for a better rise and crust, across two cavities.",{Type:"Double",Capacity:"125 L",Steam:"Yes",Energy:"A"}),
+    // ===== Cooking — Built-In Ovens =====
+    R("cooking","Samsung","NV7B45305AK/U4 59.5cm Built In Electric Single Oven - Black Glass",779.00,849.00,"SAMNV7B45305AKU4-ms/Catalogue/Cooking/Ovens/Built-In-Ovens/Single-Ovens/Samsung-NV7B45305AK-U4-59-5cm-Built-In-Electric-Single-Oven---Black-Glass"),
+    R("cooking","Hotpoint","HOI4S8PM0BUK 60cm Built-In Single Pyrolytic Oven",379.99,429.99,"HOTHOI4S8PM0BUK-ms/Brands/Hotpoint/Hotpoint-HOI4S8PM0BUK-60cm-Built-In-Single-Pyrolytic-Oven-with-Active-Multiflow-and-Air-Fry"),
+    R("cooking","Hotpoint","DIH 10D B 59.4cm Built In Electric Fan Double Oven - Black",359.99,379.99,"HOTDIH10DB-ms/Catalogue/Cooking/Ovens/Built-In-Ovens/Double-Ovens/Hotpoint-DIH-10D-B-59-4cm-Built-In-Electric-Fan-Double-Oven---Black"),
+    R("cooking","Hisense","BUD714221CX 59.4cm Built Under Electric Double Oven",379.00,399.00,"HISBUD714221CX-ms/Brands/Hisense/Hisense-BUD714221CX-59-4cm-Built-Under-Electric-Double-Oven---Black-%26-Stainless-Steel"),
+    R("cooking","Hisense","BI622AXPGUK 59.5cm Built In Electric Single Oven",259.00,279.00,"HISBI622AXPGUK-ms/Catalogue/Cooking/Ovens/Built-In-Ovens/Single-Ovens/Hisense-BI622AXPGUK-59-5cm-Built-In-Electric-Single-Oven---Black-%26-Stainless-Steel"),
+    R("cooking","Beko","CTFY22309X 59.4cm Built Under Electric Double Oven - Stainless Steel",449.00,459.00,"BEKCTFY22309X-ms/Catalogue/Cooking/Ovens/Built-In-Ovens/Built-Under-Ovens/Beko-CTFY22309X-59-4cm-Built-under-Electric-Double-Oven---Stainless-Steel"),
+    R("cooking","Beko","CIMD91B 59.4cm Built In Electric Single Oven - Black",299.00,329.00,"BEKCIMD91B-ms/Catalogue/Cooking/Ovens/Built-In-Ovens/Single-Ovens/Beko-CIMD91B-59-4cm-Built-In-Electric-Single-Oven---Black"),
+    R("cooking","ASKO","OTP56BGH 60cm Multifunctional Built In Single Oven - Pyrolytic",1099.00,1199.00,"ASKOTP56BGH-ms/Catalogue/Cooking/Ovens/Built-In-Ovens/Single-Ovens/ASKO-OTP56BGH-60cm-Multifunctional-Built-In-Single-Oven-with-Pyrolytic-cleaning---Black-Glass%2C"),
+    R("cooking","ASKO","OT56BGH 60cm Multifunctional Built In Single Oven - Black",999.00,1099.00,"ASKOT56BGH-ms/Catalogue/Cooking/Ovens/Built-In-Ovens/Single-Ovens/ASKO-OT56BGH-60cm-Multifunctional-Built-In-Single-Oven---Black"),
+    R("cooking","AEG","GU5CP20M 59.4cm Built In Multifunction Double Oven",479.99,549.99,"AEGGU5CP20M-ms/Catalogue/Cooking/Ovens/Built-In-Ovens/Double-Ovens/AEG-GU5CP20M-59-4cm-Built-In-Multifunction-Double-Oven"),
+    R("cooking","AEG","GR6PB52FSB 59.6cm Built In Electric Single Oven",899.99,999.99,"AEGGR6PB52FSB-ms/Catalogue/Cooking/Ovens/Built-In-Ovens/Single-Ovens/AEG-GR6PB52FSB-59-6cm-Built-In-Electric-Single-Oven---Gloss-Black-with-Steel-Trim"),
+    R("cooking","AEG","GA5CB50FAB 59.5cm Built In Electric Single Oven",469.99,499.99,"AEGGA5CB50FAB-ms/Brands/AEG/AEG-GA5CB50FAB-59-5cm-Built-In-Electric-Single-Oven---Gloss-Black-with-Steel-Trim"),
+    R("cooking","AEG","BCX23101EM 59.4cm Built In Electric Single Oven - Stainless",279.99,299.99,"AEGBCX23101EM-ms/Brands/AEG/AEG-BCX23101EM-59-4cm-Built-In-Electric-Single-Oven---Stainless"),
+    R("cooking","Zenith","ZEF600X 59.4cm Built In Electric Single Oven - Stainless Steel",199.99,null,"ZENZEF600X-ms/Catalogue/Cooking/Ovens/Built-In-Ovens/Single-Ovens/Zenith-ZEF600X-59-4cm-Built-In-Electric-Single-Oven---Stainless-Steel"),
 
-    // Small Appliances
-    P("small","☕","De'Longhi","Magnifica Bean-to-Cup Coffee Machine",379,499,4,944,"Save £120","Freshly ground espresso, cappuccino and latte at the touch of a button, with a manual milk frother.",{Type:"Bean to cup",Pressure:"15 bar",Milk:"Frother",Beans:"250 g"}),
-    P("small","🫖","Smeg","KLF03 Retro Kettle, Pastel Blue",119,139,5,1320,"","The 50s-style 1.7L kettle with a soft-open lid and matching toaster available.",{Capacity:"1.7 L",Power:"3 kW",Finish:"Pastel blue",Style:"Retro"}),
-    P("small","🍞","Dualit","Classic 4-Slice Toaster",179,199,5,486,"Iconic","Hand-built in the UK with patented ProHeat elements and a manual eject lever.",{Slices:"4",Build:"Hand-built",Defrost:"Yes",Warranty:"2 yr"}),
-    P("small","🥪","Ninja","Foodi Dual-Zone Air Fryer 9.5L",199,229,5,2890,"Best seller","Two independent baskets cook two foods two ways, finishing at the same time.",{Capacity:"9.5 L",Zones:"2",Programmes:"6",Power:"2470 W"}),
-
-    // Floorcare
-    P("floorcare","🧹","Dyson","V15 Detect Cordless Vacuum",599,649,5,2310,"","A laser reveals hidden dust and an LCD counts particles, with up to 60 minutes of run time.",{Type:"Cordless",Runtime:"60 min",Bin:"0.77 L",Filter:"HEPA"}),
-    P("floorcare","🤖","iRobot","Roomba j7+ Robot Vacuum",699,799,4,540,"Save £100","Self-empties for up to 60 days, avoids obstacles and learns your home's layout.",{Type:"Robot",Empty:"Auto",Nav:"Smart maps",Runtime:"75 min"}),
-    P("floorcare","🧹","Shark","Anti Hair Wrap Upright Vacuum",279,329,4,1180,"","Powerful corded upright with Anti Hair Wrap technology and Lift-Away portability.",{Type:"Upright",Cord:"8 m",Bin:"1.5 L",Filter:"HEPA"}),
-
-    // Home & Outdoor
-    P("home","🌿","Dyson","Purifier Cool Autoreact TP7A",449,499,4,362,"","Purifies and cools, automatically sensing and capturing pollutants with a fully-sealed HEPA filter.",{Type:"Purifier fan",Filter:"HEPA H13",Modes:"Auto",App:"Yes"}),
-    P("home","💧","Meaco","Arete 25L Dehumidifier & Purifier",229,269,5,433,"Top rated","A quiet 25L/day dehumidifier with HEPA purification and a laundry mode for damp days.",{Extract:"25 L/day",Filter:"HEPA",Noise:"Quiet",Tank:"6 L"}),
-    P("home","🔥","Weber","Spirit II E-310 Gas BBQ",549,599,5,289,"","Three-burner gas barbecue with GS4 grilling system and porcelain-enamelled cast-iron grates.",{Burners:"3",Fuel:"Gas",Area:"2400 cm²",Warranty:"10 yr"}),
+    // ===== Floorcare — Vacuum Cleaners =====
+    R("floorcare","Vax","CVRAV013 Pick Up Pet Vacuum - Silver & Blue",74.99,89.99,"VAXCVRAV013-ms/Brands/Vax/Vax-CVRAV013-Pick-up-Pet-Vacuum---Silver-%26-Blue"),
+    R("floorcare","Shark","IZ380UK PowerPro Cordless Stick Vacuum - 50 Min",179.99,249.99,"SHKIZ380UK-ms/Catalogue/Floorcare/Vacuum-Cleaners/Cordless-Vacuum-Cleaners/Shark-IZ380UK-PowerPro-Cordless-Stick-Vacuum-Cleaner---50-Minutes-Run-Time---Navy-Metallic"),
+    R("floorcare","Vax","CLSV-PAKS Pace Cordless Vacuum Cleaner",119.99,null,"VAXCLSVPAKS-ms/Brands/Vax/VAX-CLSV-PAKS-Pace-Cordless-Vacuum-Cleaner---Graphite-%26-Blue"),
+    R("floorcare","Vax","CLSV-B4CS Blade 4 Classic Cordless Vacuum Cleaner",139.99,null,"VAXCLSVB4CS-ms/Brands/Vax/VAX-CLSV-B4CS-Blade-4-Classic-Cordless-Vacuum-Cleaner---Graphite-%26-Silver"),
+    R("floorcare","Vax","CCQSASV1P1 Air Stretch Pet Cylinder Vacuum",99.99,null,"VAXCCQSASV1P1-ms/Catalogue/Floorcare/Vacuum-Cleaners/Cylinder-Vacuum-Cleaners/Vax-CCQSASV1P1-Air-Stretch-Pet-Vacuum-Cleaner---Grey-%26-Blue"),
+    R("floorcare","Shark","IZ380UKT PowerPro Pet Cordless Stick Vacuum - 50 Min",279.99,null,"SHKIZ380UKT-ms/Catalogue/Floorcare/Vacuum-Cleaners/Cordless-Vacuum-Cleaners/Shark-IZ380UKT-PowerPro-Pet-Cordless-Stick-Vacuum-Cleaner---50-Minutes-Run-Time---Java-Metallic"),
+    R("floorcare","Numatic","Henry Quick Pet Vacuum Cleaner - Blue",339.99,null,"NUM916634-ms/Catalogue/Floorcare/Vacuum-Cleaners/Cylinder-Vacuum-Cleaners/Numatic-Henry-Quick-Pet-Vacuum-Cleaner---Blue"),
+    R("floorcare","Shark","WV270UK Wandvac 2.0 Cordless Vacuum Cleaner",129.99,179.99,"SHKWV270UK-ms/Brands/Shark/Shark-WV270UK-Wandvac-2-0-Cordless-Vacuum-Cleaner---15-Minutes-Run-Time---Blue"),
+    R("floorcare","Shark","WD110UK HydroVac Corded Hard Floor Cleaner",179.99,279.99,"SHKWD110UK-ms/Brands/Shark/Shark-WD110UK-HydroVac-Corded-Hard-Floor-Cleaner---Blue"),
+    R("floorcare","Shark","RV2620WAUK Matrix Plus 2-in-1 Self-Empty Robot Vacuum & Mop",229.99,499.99,"SHKRV2620WAUK-ms/Catalogue/Floorcare/Vacuum-Cleaners/Robotic-Vacuum-Cleaners/Shark-RV2620WAUK-Matrix-Plus-2-in-1-Self-Empty-Robot-Vacuum-%26-Mop---110-Minutes-Run-Time---Black"),
+    R("floorcare","Shark","NZ780UKT Anti Hair Wrap Plus Upright Pet Vacuum",199.99,299.99,"SHKNZ780UKT-ms/Catalogue/Floorcare/Vacuum-Cleaners/Upright-Vacuum-Cleaners/Shark-NZ780UKT-Anti-Hair-Wrap-Plus-Upright-Pet-Vacuum-with-Lift-Away---Smoky-Grey"),
+    R("floorcare","Shark","NV602UK Lift-Away Upright Vacuum Cleaner - Blue",149.99,199.99,"SHKNV602UK-ms/Catalogue/Floorcare/Vacuum-Cleaners/Upright-Vacuum-Cleaners/Shark-NV602UK-Lift-Away-Upright-Vacuum-Cleaner---Blue"),
+    R("floorcare","Shark","IZ420UKT Stratos Cordless Stick Vacuum - 120 Min",299.99,479.99,"SHKIZ420UKT-ms/Catalogue/Floorcare/Vacuum-Cleaners/Cordless-Vacuum-Cleaners/Shark-IZ420UKT-Stratos-Cordless-Stick-Vacuum-Cleaner---120-Minutes-Run-Time---Silver"),
+    R("floorcare","Shark","IZ400UK Stratos Cordless Stick Vacuum - 60 Min",229.99,399.99,"SHKIZ400UK-ms/Catalogue/Floorcare/Vacuum-Cleaners/Cordless-Vacuum-Cleaners/Shark-IZ400UK-Stratos-Cordless-Stick-Vacuum-Cleaner---60-Minutes-Run-Time---Gold"),
+    R("floorcare","Shark","IP3251UKT PowerDetect Clean & Empty Cordless Pet Vacuum",349.99,549.99,"SHKIP3251UKT-ms/Brands/Shark/Shark-IP3251UKT-PowerDetect-Clean-%26-Empty-Cordless-Pet-Vacuum-Cleaner---70-Minutes-Run-Time---White-Java-Grey"),
+    R("floorcare","Shark","IA1241UK Phoenix PowerDetect Light Cordless Vacuum",229.99,399.99,"SHKIA1241UK-ms/Brands/Shark/Shark-IA1241UK-Phoenix-Power-Detect-Light-Cordless-Vaccum---Ultramarine"),
+    R("floorcare","Shark","HZ500UK Anti Hair Wrap Corded Stick Vacuum",149.99,179.99,"SHKHZ500UK-ms/Brands/Shark/Shark-HZ500UK-Anti-Hair-Wrap-Corded-Stick-Vacuum-Cleaner-with-Flexology---Purple"),
   ];
 
   /* ---------- Helpers ---------- */
   const $ = s => document.querySelector(s);
-  const star = n => "★★★★★".slice(0,n) + '<span>' + "☆☆☆☆☆".slice(0,5-n) + '</span>';
   const views = {home:$('#homeView'), catalog:$('#catalogView'), product:$('#productView')};
   function show(view){ for(const k in views) views[k].hidden = (k!==view); window.scrollTo({top:0,behavior:'instant'}); }
 
   function cardHTML(p){
+    const save = p.was ? p.was - p.now : 0;
     return `<div class="card" data-id="${p.id}">
-      ${p.flag ? `<span class="flag">${p.flag}</span>` : ``}
+      ${save>0 ? `<span class="flag">Save £${money(save)}</span>` : ``}
       <span class="fav" title="Save">♡</span>
-      <div class="pic">${p.emoji}</div>
+      <div class="pic"><img loading="lazy" src="${IMG(p.img,300)}" alt="${p.brand} ${p.title}"></div>
       <div class="body">
         <div class="brand">${p.brand}</div>
         <div class="title">${p.title}</div>
-        <div class="stars">${star(p.rating)} <span style="color:var(--muted)">(${p.reviews})</span></div>
         <div class="price">
-          <span class="now">£${p.now}</span>
-          ${p.was>p.now?`<span class="was">£${p.was}</span><span class="save">Save £${p.was-p.now}</span>`:``}
+          <span class="now">£${money(p.now)}</span>
+          ${p.was?`<span class="was">£${money(p.was)}</span><span class="save">Save £${money(save)}</span>`:``}
         </div>
         <button class="add">Add to basket</button>
       </div>
     </div>`;
   }
 
-  /* ---------- Home: top picks ---------- */
-  $('#prodGrid').innerHTML = catalog.filter(p=>p.flag).slice(0,8).map(cardHTML).join('');
+  /* ---------- Home: top picks (a discounted spread across categories) ---------- */
+  const discounted = catalog.filter(p=>p.was);
+  const featured = []; const _seen = {};
+  discounted.forEach(p=>{ if(!_seen[p.cat]){ _seen[p.cat]=1; featured.push(p); } });
+  discounted.forEach(p=>{ if(featured.length<8 && !featured.includes(p)) featured.push(p); });
+  $('#prodGrid').innerHTML = featured.map(cardHTML).join('');
 
   /* ---------- Listing view ---------- */
   let listState = {items:[], title:""};
+  const saving = p => p.was ? p.was - p.now : 0;
   function sortItems(items, how){
     const a=[...items];
     if(how==='low') a.sort((x,y)=>x.now-y.now);
     else if(how==='high') a.sort((x,y)=>y.now-x.now);
-    else if(how==='rating') a.sort((x,y)=>y.rating-x.rating || y.reviews-x.reviews);
+    else if(how==='saving') a.sort((x,y)=>saving(y)-saving(x));
     return a;
   }
   function renderList(){
     const items = sortItems(listState.items, $('#sortSelect').value);
     $('#listGrid').innerHTML = items.map(cardHTML).join('');
-    $('#listCount').textContent = items.length + (items.length===1?' product':' products');
+    const cat = CATS[listState.catKey];
+    $('#listCount').textContent = cat
+      ? `Showing ${items.length} of ${cat.total.toLocaleString('en-GB')} products`
+      : items.length + (items.length===1?' product':' products');
     $('#listEmpty').hidden = items.length>0;
   }
   function openCategory(catKey){
@@ -598,18 +654,17 @@
   /* ---------- Product detail ---------- */
   function openProduct(id){
     const p = catalog.find(x=>x.id===+id); if(!p) return;
-    const specRows = Object.entries(p.specs).map(([k,v])=>`<div class="srow"><span>${k}</span><span>${v}</span></div>`).join('');
+    const save = p.was ? p.was - p.now : 0;
     $('#pdp').innerHTML = `
-      <div class="gallery">${p.flag?`<span class="flag">${p.flag}</span>`:``}${p.emoji}</div>
+      <div class="gallery">${save>0?`<span class="flag">Save £${money(save)}</span>`:``}<img src="${IMG(p.img,640)}" alt="${p.brand} ${p.title}"></div>
       <div class="info">
         <div class="brand">${p.brand}</div>
         <h1>${p.title}</h1>
-        <div class="stars">${star(p.rating)} <span style="color:var(--muted)">${p.rating}.0 · ${p.reviews} reviews</span></div>
         <div class="priceblock">
-          <span class="now">£${p.now}</span>
-          ${p.was>p.now?`<span class="was">£${p.was}</span><span class="save">Save £${p.was-p.now}</span>`:``}
+          <span class="now">£${money(p.now)}</span>
+          ${p.was?`<span class="was">£${money(p.was)}</span><span class="save">Save £${money(save)}</span>`:``}
         </div>
-        <p class="desc">${p.desc}</p>
+        <p class="desc">${p.brand} ${p.title}. Hand-picked from our range with expert advice, flexible delivery and our price-check promise.</p>
         <div class="buybox">
           <button class="add" data-id="${p.id}">Add to basket</button>
           <button class="wish" title="Save for later">♡</button>
@@ -619,7 +674,11 @@
           <span>♻️ <b>Recycling</b> available</span>
           <span>💷 <b>Price-check</b> promise</span>
         </div>
-        <div class="specs"><h4 style="margin:18px 0 4px;font-size:15px">Key specifications</h4>${specRows}</div>
+        <div class="specs"><h4 style="margin:18px 0 4px;font-size:15px">Product details</h4>
+          <div class="srow"><span>Brand</span><span>${p.brand}</span></div>
+          <div class="srow"><span>Model</span><span>${p.title}</span></div>
+          <div class="srow"><span>Category</span><span>${CATS[p.cat].name}</span></div>
+        </div>
       </div>`;
     $('#crumbProd').textContent = p.title;
     $('#crumbBackCat').textContent = CATS[p.cat].name;
