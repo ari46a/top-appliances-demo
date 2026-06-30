@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Top Appliances — Hand-picked home & kitchen appliances</title>
+<style>
+  :root{
+    --brand:#db3441;          /* Top Appliances red — swap to rebrand */
+    --brand-dark:#b8252f;
+    --brand-light:#fdebec;
+    --accent:#2b2f33;         /* charcoal — flags / secondary marks */
+    --charcoal:#2b2f33;
+    --charcoal-dark:#15181a;
+    --ink:#24282b;
+    --muted:#6b7177;
+    --line:#e7e9ea;
+    --bg:#ffffff;
+    --bg-soft:#f6f7f8;
+    --radius:14px;
+    --shadow:0 6px 24px rgba(10,40,28,.08);
+    --shadow-lg:0 14px 40px rgba(10,40,28,.14);
+    font-synthesis:none;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Top bar ---------- */
+  .topbar{background:var(--brand-dark);color:#cfe7dd;font-size:13px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+  .topbar a{color:#fff;opacity:.9}
+  .topbar a:hover{opacity:1}
+  .topbar .tb-right{display:flex;gap:18px;align-items:center}
+  .topbar .pin::before{content:"📍 "}
+  .topbar .phone::before{content:"📞 "}
+
+  /* ---------- Header ---------- */
+  header.main{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+  .head-row{display:flex;align-items:center;gap:24px;height:74px}
+  .logo{display:flex;align-items:center}
+  .logo-svg{height:48px;width:auto;color:var(--charcoal)}
+  .search{flex:1;display:flex;max-width:560px;border:2px solid var(--brand);border-radius:30px;overflow:hidden}
+  .search input{flex:1;border:0;padding:11px 18px;font-size:15px;outline:none}
+  .search button{border:0;background:var(--brand);color:#fff;padding:0 22px;font-weight:600;cursor:pointer}
+  .head-actions{display:flex;gap:22px;align-items:center;font-size:13px;color:var(--muted)}
+  .head-actions .ha{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+  .head-actions .ha b{color:var(--ink);font-size:13px}
+  .head-actions .ico{font-size:20px}
+  .basket{position:relative}
+  .basket .badge{position:absolute;top:-6px;right:6px;background:var(--brand);color:#fff;border-radius:20px;font-size:11px;padding:1px 6px;font-weight:700}
+
+  /* ---------- Nav ---------- */
+  nav.cats{background:var(--brand);color:#fff}
+  nav.cats .wrap{display:flex;gap:4px;flex-wrap:wrap}
+  nav.cats a{padding:13px 16px;font-weight:600;font-size:14.5px;position:relative}
+  nav.cats a:hover{background:var(--brand-dark)}
+  nav.cats a.hot{color:#ffe7cf}
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(120deg,var(--charcoal-dark),var(--charcoal));color:#fff;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:48px 20px}
+  .hero h1{font-size:42px;line-height:1.08;letter-spacing:-1px;margin-bottom:14px}
+  .hero p{font-size:18px;opacity:.92;max-width:460px;margin-bottom:24px}
+  .hero .cta{display:inline-block;background:var(--brand);color:#fff;font-weight:700;padding:14px 28px;border-radius:30px;font-size:16px}
+  .hero .cta:hover{filter:brightness(1.05)}
+  .hero .pills{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .hero .pill{background:rgba(255,255,255,.14);padding:7px 14px;border-radius:20px;font-size:13px}
+  .hero-card{
+    background:#fff;color:var(--ink);border-radius:18px;padding:22px;box-shadow:var(--shadow-lg);
+    transform:rotate(-1.5deg)
+  }
+  .hero-card .tag{display:inline-block;background:var(--brand-light);color:var(--brand-dark);font-weight:700;font-size:12px;padding:4px 10px;border-radius:20px}
+  .hero-card .pemoji{font-size:78px;text-align:center;margin:6px 0}
+  .hero-card h3{font-size:17px;margin-bottom:4px}
+  .hero-card .row{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+  .hero-card .now{font-size:26px;font-weight:800;color:var(--brand)}
+  .hero-card .was{color:var(--muted);text-decoration:line-through;font-size:14px}
+  .hero-card .save{background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:auto}
+
+  /* ---------- Trust strip ---------- */
+  .trust{background:var(--bg-soft);border-bottom:1px solid var(--line)}
+  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 20px}
+  .trust .t{display:flex;gap:12px;align-items:center}
+  .trust .t .e{font-size:26px}
+  .trust .t b{display:block;font-size:14px}
+  .trust .t span{font-size:12.5px;color:var(--muted)}
+
+  /* ---------- Sections ---------- */
+  section{padding:46px 0}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px;gap:16px}
+  .sec-head h2{font-size:27px;letter-spacing:-.5px}
+  .sec-head .sub{color:var(--muted);font-size:14px;margin-top:4px}
+  .sec-head a.more{color:var(--brand);font-weight:600;font-size:14px;white-space:nowrap}
+
+  /* category tiles */
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .cat{
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+    display:flex;flex-direction:column;gap:10px;transition:.18s;cursor:pointer
+  }
+  .cat:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand)}
+  .cat .e{font-size:40px}
+  .cat b{font-size:16px}
+  .cat span{color:var(--muted);font-size:13px}
+
+  /* product grid */
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .card{
+    border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;
+    display:flex;flex-direction:column;transition:.18s;position:relative
+  }
+  .card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+  .card .flag{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;z-index:2}
+  .card .fav{position:absolute;top:10px;right:12px;font-size:18px;opacity:.4;cursor:pointer}
+  .card .fav:hover{opacity:1}
+  .card .pic{background:var(--bg-soft);height:170px;display:grid;place-items:center;font-size:74px}
+  .card .body{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .card .brand{font-size:12px;color:var(--brand);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .card .title{font-size:14.5px;font-weight:600;line-height:1.35;min-height:38px}
+  .card .stars{font-size:12.5px;color:#f5a623}
+  .card .stars span{color:var(--muted)}
+  .card .price{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+  .card .now{font-size:22px;font-weight:800}
+  .card .was{color:var(--muted);text-decoration:line-through;font-size:13px}
+  .card .save{color:var(--brand);font-weight:700;font-size:12.5px}
+  .card .add{margin-top:8px;border:0;background:var(--brand);color:#fff;font-weight:700;padding:11px;border-radius:9px;cursor:pointer;font-size:14px}
+  .card .add:hover{background:var(--brand-dark)}
+
+  /* banner */
+  .promo{background:linear-gradient(120deg,var(--charcoal),var(--brand));color:#fff;border-radius:18px;overflow:hidden}
+  .promo .wrap2{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:34px}
+  .promo h3{font-size:30px;letter-spacing:-.5px;margin-bottom:8px}
+  .promo p{opacity:.9;margin-bottom:18px}
+  .promo .cta{display:inline-block;background:#fff;color:var(--brand);font-weight:700;padding:12px 24px;border-radius:30px}
+  .promo .big{font-size:64px;font-weight:800;text-align:center;line-height:1}
+  .promo .big small{display:block;font-size:16px;font-weight:600;opacity:.85;margin-top:6px}
+
+  /* brands */
+  .brand-strip{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .brand-strip .b{
+    border:1px solid var(--line);background:#fff;border-radius:10px;padding:14px 22px;font-weight:800;
+    color:var(--muted);font-size:16px;letter-spacing:.5px;transition:.15s
+  }
+  .brand-strip .b:hover{color:var(--brand);border-color:var(--brand)}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--charcoal-dark);color:#aab0b5;margin-top:30px;font-size:14px}
+  .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:46px 0}
+  footer h4{color:#fff;font-size:15px;margin-bottom:14px}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  footer a:hover{color:#fff}
+  .foot-logo{display:flex;align-items:center;margin-bottom:14px}
+  .foot-logo .logo-svg{height:42px;color:#fff}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding:18px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:#7c848a}
+  .disclaimer{padding:0 0 26px;font-size:11.5px;color:#6f767c;line-height:1.6}
+
+  /* ---------- Catalog / listing view ---------- */
+  #catalogView,#productView{padding:30px 0 10px;min-height:60vh}
+  .crumb{font-size:13px;color:var(--muted);margin-bottom:18px}
+  .crumb a{color:var(--brand);font-weight:600}
+  .crumb a:hover{text-decoration:underline}
+  .crumb span{margin:0 6px;color:#c2c7ca}
+  .list-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+  .list-head h1{font-size:30px;letter-spacing:-.5px}
+  .list-head .sub{color:var(--muted);font-size:14px;margin-top:5px}
+  .sortbar label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .sortbar select{padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px;background:#fff;cursor:pointer;color:var(--ink)}
+  .empty{padding:50px 0;text-align:center;color:var(--muted);font-size:16px}
+  .empty a{color:var(--brand);font-weight:600}
+
+  /* product card clickable cursor */
+  .card .pic,.card .title,.card .brand{cursor:pointer}
+
+  /* ---------- Product detail (PDP) ---------- */
+  .pdp{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .pdp .gallery{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);height:380px;display:grid;place-items:center;font-size:170px;position:relative}
+  .pdp .gallery .flag{position:absolute;top:16px;left:16px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:6px}
+  .pdp .brand{color:var(--brand);font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:13px}
+  .pdp h1{font-size:28px;letter-spacing:-.5px;margin:6px 0 10px}
+  .pdp .stars{color:#f5a623;font-size:15px;margin-bottom:14px}
+  .pdp .stars span{color:var(--muted)}
+  .pdp .priceblock{display:flex;align-items:baseline;gap:12px;margin:16px 0}
+  .pdp .priceblock .now{font-size:34px;font-weight:800;color:var(--brand)}
+  .pdp .priceblock .was{text-decoration:line-through;color:var(--muted);font-size:17px}
+  .pdp .priceblock .save{background:var(--brand-light);color:var(--brand-dark);font-weight:700;font-size:13px;padding:3px 10px;border-radius:6px}
+  .pdp .desc{color:#3f464b;font-size:15px;line-height:1.6;margin:10px 0 18px}
+  .pdp .specs{border-top:1px solid var(--line);margin-top:8px}
+  .pdp .specs .srow{display:flex;justify-content:space-between;padding:11px 2px;border-bottom:1px solid var(--line);font-size:14px}
+  .pdp .specs .srow span:first-child{color:var(--muted)}
+  .pdp .specs .srow span:last-child{font-weight:600}
+  .pdp .buybox{display:flex;gap:12px;margin:22px 0 10px;flex-wrap:wrap}
+  .pdp .buybox .add{flex:1;min-width:200px;border:0;background:var(--brand);color:#fff;font-weight:700;font-size:16px;padding:15px;border-radius:11px;cursor:pointer}
+  .pdp .buybox .add:hover{background:var(--brand-dark)}
+  .pdp .buybox .wish{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:0 20px;font-size:20px;cursor:pointer}
+  .pdp .reassure{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+  .pdp .reassure b{color:var(--ink)}
+
+  /* ---------- Toast ---------- */
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);
+    background:var(--ink);color:#fff;padding:13px 22px;border-radius:30px;font-size:14px;font-weight:600;
+    box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.28s;z-index:300}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  #toast b{color:#ff8088}
+
+  @media(max-width:820px){.pdp{grid-template-columns:1fr;gap:22px}.pdp .gallery{height:240px;font-size:120px}}
+
+  /* demo ribbon */
+  .demo-ribbon{
+    position:fixed;bottom:16px;right:16px;z-index:200;background:var(--charcoal-dark);color:#fff;
+    font-size:12px;padding:9px 14px;border-radius:30px;box-shadow:var(--shadow-lg);opacity:.92
+  }
+  .demo-ribbon b{color:#ff6b74}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:980px){
+    .hero .wrap{grid-template-columns:1fr;gap:24px;padding:36px 20px}
+    .hero h1{font-size:34px}
+    .cat-grid,.prod-grid{grid-template-columns:repeat(2,1fr)}
+    .trust .wrap{grid-template-columns:repeat(2,1fr)}
+    .foot-top{grid-template-columns:1fr 1fr}
+    .search{display:none}
+  }
+  @media(max-width:560px){
+    .cat-grid,.prod-grid,.trust .wrap{grid-template-columns:1fr}
+    .promo .wrap2{grid-template-columns:1fr;text-align:center}
+    .head-actions .ha.acc{display:none}
+    .hero h1{font-size:28px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="wrap">
+      <a class="pin" href="#">Deliver to: <b>Enter postcode</b></a>
+      <div class="tb-right">
+        <a href="#">Track order</a>
+        <a href="#">Help &amp; advice</a>
+        <a class="phone" href="#">0203 336 2323</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="main">
+    <div class="wrap head-row">
+      <a href="#" class="logo" data-home aria-label="Top Appliances home">
+        <svg class="logo-svg" viewBox="0 0 380 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top Appliances">
+          <g fill="currentColor" font-family="'Arial Black','Arial',sans-serif" font-weight="900">
+            <text x="10" y="150" font-size="150">T</text>
+            <text x="256" y="150" font-size="150">P</text>
+          </g>
+          <path d="M213 48.7 A50 50 0 1 1 163 48.7" fill="none" stroke="#db3441" stroke-width="20" stroke-linecap="round"/>
+          <line x1="188" y1="30" x2="188" y2="94" stroke="#db3441" stroke-width="20" stroke-linecap="round"/>
+          <text x="170" y="210" text-anchor="middle" fill="currentColor" font-family="'Arial','Helvetica',sans-serif" font-weight="700" font-size="35" letter-spacing="11">APPLIANCES</text>
+        </svg>
+      </a>
+      <form class="search" id="searchForm">
+        <input id="searchInput" placeholder="Search washing machines, fridges, TVs…" />
+        <button type="submit">Search</button>
+      </form>
+      <div class="head-actions">
+        <div class="ha acc"><span class="ico">👤</span><b>Account</b></div>
+        <div class="ha acc"><span class="ico">♡</span><b>Saved</b></div>
+        <div class="ha basket"><span class="ico">🛒</span><b>Basket</b><span class="badge">0</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nav -->
+  <nav class="cats">
+    <div class="wrap">
+      <a href="#" data-cat="tv">TV &amp; Entertainment</a>
+      <a href="#" data-cat="laundry">Laundry</a>
+      <a href="#" data-cat="refrigeration">Refrigeration</a>
+      <a href="#" data-cat="dishwashers">Dishwashers</a>
+      <a href="#" data-cat="cooking">Cooking</a>
+      <a href="#" data-cat="small">Small Appliances</a>
+      <a href="#" data-cat="floorcare">Floorcare</a>
+      <a href="#" data-cat="home">Home &amp; Outdoor</a>
+      <a href="#" class="hot" data-cat="deals">🔥 Top Deals</a>
+    </div>
+  </nav>
+
+  <!-- ============ HOME VIEW ============ -->
+  <main id="homeView">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Hand-picked top appliances, at prices that deliver.</h1>
+        <p>Premium home &amp; kitchen appliances from the brands you trust — with expert advice, local delivery and our price-check promise.</p>
+        <a href="#deals" class="cta">Shop top deals →</a>
+        <div class="pills">
+          <span class="pill">✓ Free delivery over £499</span>
+          <span class="pill">✓ Spread the cost with Klarna</span>
+          <span class="pill">✓ Expert install &amp; recycling</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span class="tag">Deal of the week</span>
+        <div class="pemoji">🧺</div>
+        <h3>Bosch Series 6 Washing Machine</h3>
+        <div class="stars">★★★★★ <span style="color:#5c6b64">(842)</span></div>
+        <div class="row">
+          <span class="now">£549</span>
+          <span class="was">£699</span>
+          <span class="save">Save £150</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust strip -->
+  <div class="trust">
+    <div class="wrap">
+      <div class="t"><span class="e">🚚</span><div><b>Flexible delivery</b><span>Next-day &amp; weekend slots</span></div></div>
+      <div class="t"><span class="e">💷</span><div><b>Price-check promise</b><span>We won't be beaten on price</span></div></div>
+      <div class="t"><span class="e">🛠️</span><div><b>Expert advice</b><span>Real specialists, in-store &amp; online</span></div></div>
+      <div class="t"><span class="e">♻️</span><div><b>Install &amp; recycle</b><span>We take your old one away</span></div></div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Shop by category</h2>
+          <div class="sub">Everything for your home, hand-picked by our experts</div>
+        </div>
+        <a class="more" href="#" data-cat="deals">View all products →</a>
+      </div>
+      <div class="cat-grid">
+        <div class="cat" data-cat="tv"><span class="e">📺</span><b>TV &amp; Entertainment</b><span>OLED, QLED, soundbars &amp; more</span></div>
+        <div class="cat" data-cat="laundry"><span class="e">🧺</span><b>Laundry</b><span>Washers, dryers &amp; washer-dryers</span></div>
+        <div class="cat" data-cat="refrigeration"><span class="e">❄️</span><b>Refrigeration</b><span>Fridge freezers, American-style</span></div>
+        <div class="cat" data-cat="dishwashers"><span class="e">🍽️</span><b>Dishwashers</b><span>Freestanding &amp; integrated</span></div>
+        <div class="cat" data-cat="cooking"><span class="e">🔥</span><b>Cooking</b><span>Ovens, hobs, range cookers</span></div>
+        <div class="cat" data-cat="small"><span class="e">☕</span><b>Small Appliances</b><span>Coffee, kettles, toasters</span></div>
+        <div class="cat" data-cat="floorcare"><span class="e">🧹</span><b>Floorcare</b><span>Cordless, robot &amp; upright vacs</span></div>
+        <div class="cat" data-cat="home"><span class="e">🌿</span><b>Home &amp; Outdoor</b><span>Air treatment &amp; garden</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top deals -->
+  <section id="deals" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>This week's top appliances</h2>
+          <div class="sub">Our best-selling, expert-approved picks</div>
+        </div>
+        <a class="more" href="#" data-cat="deals">See all deals →</a>
+      </div>
+      <div class="prod-grid" id="prodGrid"><!-- products injected by JS --></div>
+    </div>
+  </section>
+
+  <!-- Promo banner -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="promo">
+        <div class="wrap2">
+          <div>
+            <h3>Summer Sale — up to 40% off</h3>
+            <p>Big savings across laundry, refrigeration and cooking. Plus 0% finance on orders over £500.</p>
+            <a href="#" class="cta" data-cat="deals">Shop the sale →</a>
+          </div>
+          <div class="big">40%<small>off selected lines</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Brands we love</h2><div class="sub">80+ trusted brands, all in one place</div></div></div>
+      <div class="brand-strip">
+        <div class="b">BOSCH</div><div class="b">Samsung</div><div class="b">LG</div>
+        <div class="b">Miele</div><div class="b">SMEG</div><div class="b">Dyson</div>
+        <div class="b">Hotpoint</div><div class="b">AEG</div><div class="b">NEFF</div>
+        <div class="b">Beko</div><div class="b">Sony</div><div class="b">Hoover</div>
+      </div>
+    </div>
+  </section>
+
+  </main><!-- ============ /HOME VIEW ============ -->
+
+  <!-- ============ CATALOG / LISTING VIEW ============ -->
+  <main id="catalogView" hidden>
+    <div class="wrap">
+      <div class="crumb"><a href="#" data-home>Home</a> <span>›</span> <b id="crumbCat">Category</b></div>
+      <div class="list-head">
+        <div>
+          <h1 id="listTitle">Category</h1>
+          <div class="sub" id="listCount">0 products</div>
+        </div>
+        <div class="sortbar">
+          <label>Sort
+            <select id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="prod-grid" id="listGrid"></div>
+      <div id="listEmpty" class="empty" hidden>No products match your search. <a href="#" data-cat="deals">Browse all products →</a></div>
+    </div>
+  </main>
+
+  <!-- ============ PRODUCT DETAIL VIEW ============ -->
+  <main id="productView" hidden>
+    <div class="wrap">
+      <div class="crumb"><a href="#" data-home>Home</a> <span>›</span> <a href="#" id="crumbBackCat">Category</a> <span>›</span> <b id="crumbProd">Product</b></div>
+      <div class="pdp" id="pdp"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap foot-top">
+      <div>
+        <div class="foot-logo">
+          <svg class="logo-svg" viewBox="0 0 380 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top Appliances">
+            <g fill="currentColor" font-family="'Arial Black','Arial',sans-serif" font-weight="900">
+              <text x="10" y="150" font-size="150">T</text>
+              <text x="256" y="150" font-size="150">P</text>
+            </g>
+            <path d="M213 48.7 A50 50 0 1 1 163 48.7" fill="none" stroke="#db3441" stroke-width="20" stroke-linecap="round"/>
+            <line x1="188" y1="30" x2="188" y2="94" stroke="#db3441" stroke-width="20" stroke-linecap="round"/>
+            <text x="170" y="210" text-anchor="middle" fill="currentColor" font-family="'Arial','Helvetica',sans-serif" font-weight="700" font-size="35" letter-spacing="11">APPLIANCES</text>
+          </svg>
+        </div>
+        <p style="max-width:320px">Hand-picked home &amp; kitchen appliances with expert advice, fair prices and a service you can count on.</p>
+        <p style="margin-top:14px">📞 0203 336 2323<br>✉ hello@topappliances.co.uk</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#" data-cat="laundry">Laundry</a></li><li><a href="#" data-cat="refrigeration">Refrigeration</a></li><li><a href="#" data-cat="cooking">Cooking</a></li><li><a href="#" data-cat="tv">TV &amp; Audio</a></li><li><a href="#" data-cat="deals">Top Deals</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Delivery info</a></li><li><a href="#">Track my order</a></li><li><a href="#">Returns</a></li><li><a href="#">Price promise</a></li><li><a href="#">Contact us</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About us</a></li><li><a href="#">Our stores</a></li><li><a href="#">Finance options</a></li><li><a href="#">Careers</a></li><li><a href="#">Trade accounts</a></li></ul></div>
+    </div>
+    <div class="wrap">
+      <div class="foot-bottom">
+        <span>© 2026 Top Appliances. All rights reserved.</span>
+        <span>Privacy · Cookies · Terms · Accessibility</span>
+      </div>
+      <p class="disclaimer">Demo concept site. Top Appliances acts as a credit broker, not a lender, and offers credit from a panel of lenders. Finance subject to status and affordability. Product names and brand marks are the property of their respective owners and shown here for demonstration purposes only.</p>
+    </div>
+  </footer>
+
+  <div id="toast"></div>
+  <div class="demo-ribbon">🔧 <b>DEMO</b> — branding &amp; data are placeholders</div>
+
+<script>
+  /* ---------- Category metadata ---------- */
+  const CATS = {
+    tv:           {name:"TV & Entertainment", emoji:"📺", blurb:"OLED, QLED, soundbars & home cinema"},
+    laundry:      {name:"Laundry",            emoji:"🧺", blurb:"Washing machines, dryers & washer-dryers"},
+    refrigeration:{name:"Refrigeration",      emoji:"❄️", blurb:"Fridge freezers, American-style & wine"},
+    dishwashers:  {name:"Dishwashers",        emoji:"🍽️", blurb:"Freestanding & fully integrated"},
+    cooking:      {name:"Cooking",            emoji:"🔥", blurb:"Ovens, hobs & range cookers"},
+    small:        {name:"Small Appliances",   emoji:"☕", blurb:"Coffee, kettles, toasters & more"},
+    floorcare:    {name:"Floorcare",          emoji:"🧹", blurb:"Cordless, robot & upright vacuums"},
+    home:         {name:"Home & Outdoor",     emoji:"🌿", blurb:"Air treatment & garden"},
+  };
+
+  /* ---------- Catalogue (representative demo data) ---------- */
+  let _id = 0;
+  const P = (cat,emoji,brand,title,now,was,rating,reviews,flag,desc,specs)=>(
+    {id:++_id,cat,emoji,brand,title,now,was,rating,reviews,flag,desc,specs});
+
+  const catalog = [
+    // Laundry
+    P("laundry","🧺","Bosch","Series 6 9kg 1400rpm Washing Machine",549,699,5,842,"Best seller","A quiet, efficient 9kg washer with EcoSilence Drive and an anti-stain programme that tackles 4 common stains automatically.",{Capacity:"9 kg",Spin:"1400 rpm",Energy:"A",Noise:"71 dB"}),
+    P("laundry","🌀","Miele","TWB140 7kg Heat-Pump Tumble Dryer",799,949,5,412,"Premium","Gentle heat-pump drying with the FragranceDos option and Miele's honeycomb drum for kinder fabric care.",{Capacity:"7 kg",Type:"Heat pump",Energy:"A++",Programmes:"12"}),
+    P("laundry","🧦","Samsung","Series 5 8kg Washer-Dryer",629,749,4,318,"","Wash and dry in one with EcoBubble technology and Smart Check self-diagnosis via the app.",{Wash:"8 kg",Dry:"5 kg",Spin:"1400 rpm",Energy:"D"}),
+    P("laundry","🧺","Hotpoint","ActiveCare 10kg Washing Machine",429,529,4,604,"Save £100","Big 10kg drum with Anti-Stain technology and a 1400rpm spin — ideal for busy family homes.",{Capacity:"10 kg",Spin:"1400 rpm",Energy:"B",Noise:"76 dB"}),
+
+    // Refrigeration
+    P("refrigeration","❄️","Samsung","RS68 American Fridge Freezer, Inox",899,1099,4,531,"Save £200","SpaceMax American-style fridge freezer with twin cooling, a water & ice dispenser and frost-free convenience.",{Style:"American",Capacity:"609 L",Frost:"Frost free",Energy:"E"}),
+    P("refrigeration","🧊","Liebherr","CNef Frost-Free Fridge Freezer",749,879,5,221,"Expert pick","Precise DuoCooling, NoFrost and a generous 60/40 split with SuperFrost for fast freezing.",{Style:"60/40",Capacity:"371 L",Frost:"No frost",Energy:"C"}),
+    P("refrigeration","🍾","Smeg","FAB28 Retro Fridge, Cream",1099,1199,5,389,"Iconic","The unmistakable 50s-style FAB28 — a design icon with an A+ rated, 270L capacity.",{Style:"Retro",Capacity:"270 L",Finish:"Cream",Energy:"D"}),
+    P("refrigeration","❄️","Beko","Frost-Free Tall Larder Fridge",379,449,4,277,"","Tall larder fridge with frost-free cooling and a daylight-bright LED interior.",{Style:"Larder",Capacity:"365 L",Frost:"Frost free",Energy:"E"}),
+
+    // TV & Entertainment
+    P("tv","📺","LG","OLED55 C4 4K Smart TV",1099,1399,5,1204,"Top rated","Self-lit OLED pixels for perfect blacks, the α9 AI processor and a 120Hz panel built for gaming.",{Screen:"55\"",Panel:"OLED",Refresh:"120 Hz",HDR:"Dolby Vision"}),
+    P("tv","📺","Samsung","65\" Neo QLED 4K Smart TV",1299,1599,5,876,"Save £300","Quantum Mini-LED backlight for searing brightness and contrast, with Gaming Hub and 144Hz.",{Screen:"65\"",Panel:"Neo QLED",Refresh:"144 Hz",HDR:"HDR10+"}),
+    P("tv","🔊","Sony","HT-A5000 Dolby Atmos Soundbar",699,799,4,432,"","5.1.2ch soundbar with Vertical Surround Engine and 360 Spatial Sound Mapping.",{Channels:"5.1.2",Power:"450 W",Atmos:"Yes",Sub:"Built-in"}),
+    P("tv","🎮","Sony","Full-Array 50\" 4K Google TV",549,649,4,610,"","Bright full-array LED panel with Google TV, perfect for everyday viewing and streaming.",{Screen:"50\"",Panel:"LED",Refresh:"60 Hz",OS:"Google TV"}),
+
+    // Dishwashers
+    P("dishwashers","🍽️","Bosch","Series 4 Integrated Dishwasher, 13pl",469,559,4,388,"","Fully integrated 13-place dishwasher with the time-saving Half Load and Extra Dry options.",{Settings:"13",Type:"Integrated",Noise:"46 dB",Energy:"D"}),
+    P("dishwashers","🍷","Miele","G5000 Freestanding Dishwasher",699,799,5,254,"Premium","AutoOpen drying, a cutlery tray and Miele build quality rated for 20 years of use.",{Settings:"14",Type:"Freestanding",Noise:"44 dB",Energy:"C"}),
+    P("dishwashers","🍽️","Beko","Slimline 10-Place Dishwasher",329,399,4,176,"Save £70","Space-saving 45cm slimline dishwasher — ideal for smaller kitchens and flats.",{Settings:"10",Type:"Slimline",Noise:"49 dB",Energy:"E"}),
+
+    // Cooking
+    P("cooking","🔥","NEFF","N70 Slide&Hide Built-in Single Oven",729,849,5,276,"Expert pick","The famous Slide&Hide disappearing door, CircoTherm fan cooking and pyrolytic self-clean.",{Type:"Single",Capacity:"71 L",Clean:"Pyrolytic",Energy:"A"}),
+    P("cooking","🍳","Smeg","Victoria 90cm Dual-Fuel Range Cooker",1799,1999,5,142,"Statement","A 90cm range with twin cavities, a gas hob and that timeless Victoria styling.",{Width:"90 cm",Fuel:"Dual fuel",Ovens:"2",Hob:"5 burner"}),
+    P("cooking","♨️","Bosch","Series 6 Induction Hob, 60cm",399,479,4,358,"","Four-zone induction with PowerBoost, a 17-stage touch control and child lock.",{Width:"60 cm",Zones:"4",Type:"Induction",Boost:"Yes"}),
+    P("cooking","🔥","AEG","SteamBake Built-in Double Oven",849,999,4,198,"Save £150","Add steam at the touch of a button for a better rise and crust, across two cavities.",{Type:"Double",Capacity:"125 L",Steam:"Yes",Energy:"A"}),
+
+    // Small Appliances
+    P("small","☕","De'Longhi","Magnifica Bean-to-Cup Coffee Machine",379,499,4,944,"Save £120","Freshly ground espresso, cappuccino and latte at the touch of a button, with a manual milk frother.",{Type:"Bean to cup",Pressure:"15 bar",Milk:"Frother",Beans:"250 g"}),
+    P("small","🫖","Smeg","KLF03 Retro Kettle, Pastel Blue",119,139,5,1320,"","The 50s-style 1.7L kettle with a soft-open lid and matching toaster available.",{Capacity:"1.7 L",Power:"3 kW",Finish:"Pastel blue",Style:"Retro"}),
+    P("small","🍞","Dualit","Classic 4-Slice Toaster",179,199,5,486,"Iconic","Hand-built in the UK with patented ProHeat elements and a manual eject lever.",{Slices:"4",Build:"Hand-built",Defrost:"Yes",Warranty:"2 yr"}),
+    P("small","🥪","Ninja","Foodi Dual-Zone Air Fryer 9.5L",199,229,5,2890,"Best seller","Two independent baskets cook two foods two ways, finishing at the same time.",{Capacity:"9.5 L",Zones:"2",Programmes:"6",Power:"2470 W"}),
+
+    // Floorcare
+    P("floorcare","🧹","Dyson","V15 Detect Cordless Vacuum",599,649,5,2310,"","A laser reveals hidden dust and an LCD counts particles, with up to 60 minutes of run time.",{Type:"Cordless",Runtime:"60 min",Bin:"0.77 L",Filter:"HEPA"}),
+    P("floorcare","🤖","iRobot","Roomba j7+ Robot Vacuum",699,799,4,540,"Save £100","Self-empties for up to 60 days, avoids obstacles and learns your home's layout.",{Type:"Robot",Empty:"Auto",Nav:"Smart maps",Runtime:"75 min"}),
+    P("floorcare","🧹","Shark","Anti Hair Wrap Upright Vacuum",279,329,4,1180,"","Powerful corded upright with Anti Hair Wrap technology and Lift-Away portability.",{Type:"Upright",Cord:"8 m",Bin:"1.5 L",Filter:"HEPA"}),
+
+    // Home & Outdoor
+    P("home","🌿","Dyson","Purifier Cool Autoreact TP7A",449,499,4,362,"","Purifies and cools, automatically sensing and capturing pollutants with a fully-sealed HEPA filter.",{Type:"Purifier fan",Filter:"HEPA H13",Modes:"Auto",App:"Yes"}),
+    P("home","💧","Meaco","Arete 25L Dehumidifier & Purifier",229,269,5,433,"Top rated","A quiet 25L/day dehumidifier with HEPA purification and a laundry mode for damp days.",{Extract:"25 L/day",Filter:"HEPA",Noise:"Quiet",Tank:"6 L"}),
+    P("home","🔥","Weber","Spirit II E-310 Gas BBQ",549,599,5,289,"","Three-burner gas barbecue with GS4 grilling system and porcelain-enamelled cast-iron grates.",{Burners:"3",Fuel:"Gas",Area:"2400 cm²",Warranty:"10 yr"}),
+  ];
+
+  /* ---------- Helpers ---------- */
+  const $ = s => document.querySelector(s);
+  const star = n => "★★★★★".slice(0,n) + '<span>' + "☆☆☆☆☆".slice(0,5-n) + '</span>';
+  const views = {home:$('#homeView'), catalog:$('#catalogView'), product:$('#productView')};
+  function show(view){ for(const k in views) views[k].hidden = (k!==view); window.scrollTo({top:0,behavior:'instant'}); }
+
+  function cardHTML(p){
+    return `<div class="card" data-id="${p.id}">
+      ${p.flag ? `<span class="flag">${p.flag}</span>` : ``}
+      <span class="fav" title="Save">♡</span>
+      <div class="pic">${p.emoji}</div>
+      <div class="body">
+        <div class="brand">${p.brand}</div>
+        <div class="title">${p.title}</div>
+        <div class="stars">${star(p.rating)} <span style="color:var(--muted)">(${p.reviews})</span></div>
+        <div class="price">
+          <span class="now">£${p.now}</span>
+          ${p.was>p.now?`<span class="was">£${p.was}</span><span class="save">Save £${p.was-p.now}</span>`:``}
+        </div>
+        <button class="add">Add to basket</button>
+      </div>
+    </div>`;
+  }
+
+  /* ---------- Home: top picks ---------- */
+  $('#prodGrid').innerHTML = catalog.filter(p=>p.flag).slice(0,8).map(cardHTML).join('');
+
+  /* ---------- Listing view ---------- */
+  let listState = {items:[], title:""};
+  function sortItems(items, how){
+    const a=[...items];
+    if(how==='low') a.sort((x,y)=>x.now-y.now);
+    else if(how==='high') a.sort((x,y)=>y.now-x.now);
+    else if(how==='rating') a.sort((x,y)=>y.rating-x.rating || y.reviews-x.reviews);
+    return a;
+  }
+  function renderList(){
+    const items = sortItems(listState.items, $('#sortSelect').value);
+    $('#listGrid').innerHTML = items.map(cardHTML).join('');
+    $('#listCount').textContent = items.length + (items.length===1?' product':' products');
+    $('#listEmpty').hidden = items.length>0;
+  }
+  function openCategory(catKey){
+    let items, title, crumb;
+    if(catKey==='deals'){ items = catalog; title = "All top appliances"; crumb = "All products"; }
+    else { items = catalog.filter(p=>p.cat===catKey); title = CATS[catKey].name; crumb = CATS[catKey].name; }
+    listState = {items, title, catKey};
+    $('#listTitle').textContent = title;
+    $('#crumbCat').textContent = crumb;
+    $('#sortSelect').value = 'featured';
+    renderList();
+    show('catalog');
+  }
+  function openSearch(q){
+    const t = q.trim().toLowerCase();
+    const items = !t ? [] : catalog.filter(p =>
+      (p.title+' '+p.brand+' '+CATS[p.cat].name).toLowerCase().includes(t));
+    listState = {items, title:`Search: “${q.trim()}”`, catKey:'deals'};
+    $('#listTitle').textContent = listState.title;
+    $('#crumbCat').textContent = "Search results";
+    $('#sortSelect').value = 'featured';
+    renderList();
+    show('catalog');
+  }
+
+  /* ---------- Product detail ---------- */
+  function openProduct(id){
+    const p = catalog.find(x=>x.id===+id); if(!p) return;
+    const specRows = Object.entries(p.specs).map(([k,v])=>`<div class="srow"><span>${k}</span><span>${v}</span></div>`).join('');
+    $('#pdp').innerHTML = `
+      <div class="gallery">${p.flag?`<span class="flag">${p.flag}</span>`:``}${p.emoji}</div>
+      <div class="info">
+        <div class="brand">${p.brand}</div>
+        <h1>${p.title}</h1>
+        <div class="stars">${star(p.rating)} <span style="color:var(--muted)">${p.rating}.0 · ${p.reviews} reviews</span></div>
+        <div class="priceblock">
+          <span class="now">£${p.now}</span>
+          ${p.was>p.now?`<span class="was">£${p.was}</span><span class="save">Save £${p.was-p.now}</span>`:``}
+        </div>
+        <p class="desc">${p.desc}</p>
+        <div class="buybox">
+          <button class="add" data-id="${p.id}">Add to basket</button>
+          <button class="wish" title="Save for later">♡</button>
+        </div>
+        <div class="reassure">
+          <span>🚚 <b>Free delivery</b> over £499</span>
+          <span>♻️ <b>Recycling</b> available</span>
+          <span>💷 <b>Price-check</b> promise</span>
+        </div>
+        <div class="specs"><h4 style="margin:18px 0 4px;font-size:15px">Key specifications</h4>${specRows}</div>
+      </div>`;
+    $('#crumbProd').textContent = p.title;
+    $('#crumbBackCat').textContent = CATS[p.cat].name;
+    $('#crumbBackCat').dataset.cat = p.cat;
+    show('product');
+  }
+
+  /* ---------- Basket + toast ---------- */
+  let basket = 0;
+  const toast = $('#toast');
+  let toastTimer;
+  function addToBasket(id){
+    basket++;
+    $('.basket .badge').textContent = basket;
+    const p = catalog.find(x=>x.id===+id);
+    toast.innerHTML = `✓ Added <b>${p?p.brand:''}</b> to basket — ${basket} item${basket>1?'s':''}`;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toast.classList.remove('show'), 1900);
+  }
+
+  /* ---------- Global click routing ---------- */
+  document.addEventListener('click', e => {
+    const el = e.target;
+
+    // Add to basket
+    if(el.classList.contains('add')){
+      e.preventDefault();
+      const card = el.closest('[data-id]');
+      addToBasket(card ? card.dataset.id : el.dataset.id);
+      return;
+    }
+    // Favourite / wishlist toggle
+    if(el.classList.contains('fav') || el.classList.contains('wish')){
+      e.preventDefault(); e.stopPropagation();
+      const on = el.textContent.trim()==="♡";
+      el.textContent = on ? "♥" : "♡";
+      el.style.color = on ? "var(--brand)" : "";
+      if(el.classList.contains('fav')) el.style.opacity = on ? "1" : ".4";
+      return;
+    }
+    // Home
+    const homeLink = el.closest('[data-home]');
+    if(homeLink){ e.preventDefault(); show('home'); return; }
+    // Category / deals
+    const catLink = el.closest('[data-cat]');
+    if(catLink){ e.preventDefault(); openCategory(catLink.dataset.cat); return; }
+    // Product card → detail
+    const card = el.closest('.card[data-id]');
+    if(card){ e.preventDefault(); openProduct(card.dataset.id); return; }
+  });
+
+  // Sort dropdown
+  $('#sortSelect').addEventListener('change', renderList);
+
+  // Search
+  $('#searchForm').addEventListener('submit', e => {
+    e.preventDefault();
+    openSearch($('#searchInput').value);
+  });
+</script>
+</body>
+</html>
